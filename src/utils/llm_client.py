@@ -1,3 +1,5 @@
+import os
+
 from langchain_groq import ChatGroq
 from langchain_openai import ChatOpenAI
 from src.utils.config import (
@@ -5,8 +7,6 @@ from src.utils.config import (
     PROVIDER_OPENAI,
     DEFAULT_GROQ_MODEL,
     DEFAULT_OPENAI_MODEL,
-    GROQ_API_KEY,
-    OPENAI_API_KEY,
 )
 
 
@@ -32,23 +32,25 @@ class LLMFactory:
             raise ValueError(f"Error initializing {provider} LLM: {e}") from e
 
     def _get_groq_model(self, llm_name: str = None) -> ChatGroq:
-        if not GROQ_API_KEY:
+        api_key = os.environ.get("GROQ_API_KEY")
+        if not api_key:
             raise ValueError(
-                "GROQ_API_KEY is missing. Set it in your .env file."
+                "GROQ_API_KEY is missing. Enter it in the sidebar or set it in your .env file."
             )
         return ChatGroq(
-            api_key=GROQ_API_KEY,
+            api_key=api_key,
             model=llm_name or DEFAULT_GROQ_MODEL,
             temperature=0.3,
         )
 
     def _get_openai_model(self, llm_name: str = None) -> ChatOpenAI:
-        if not OPENAI_API_KEY:
+        api_key = os.environ.get("OPENAI_API_KEY")
+        if not api_key:
             raise ValueError(
-                "OPENAI_API_KEY is missing. Set it in your .env file."
+                "OPENAI_API_KEY is missing. Enter it in the sidebar or set it in your .env file."
             )
         return ChatOpenAI(
-            api_key=OPENAI_API_KEY,
+            api_key=api_key,
             model=llm_name or DEFAULT_OPENAI_MODEL,
             temperature=0.3,
         )
